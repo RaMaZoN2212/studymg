@@ -1,0 +1,22 @@
+ilumico — English Mint PC
+Pack built: 2026-12-12 19:38 (from CURRENT Windows running project)
+
+Unzip to Desktop as:
+  ~/Desktop/ilumico_mint_deploy1
+
+Inside must be ONLY:
+  app/   data/   scripts/   START_HERE.txt   README_EN.txt
+
+Install:
+  chmod +x ~/Desktop/ilumico_mint_deploy1/scripts/*.sh
+  bash ~/Desktop/ilumico_mint_deploy1/scripts/00_stop_cleanup.sh
+  bash ~/Desktop/ilumico_mint_deploy1/scripts/01_install.sh
+  bash ~/Desktop/ilumico_mint_deploy1/scripts/04_make_service.sh
+
+Open: http://127.0.0.1:8080
+Login: toni / mike / ramazon
+Password: 901666360r
+
+Update program only (keep Mint data):
+  rsync -a ~/Desktop/ilumico_mint_deploy1/app/ ~/ilumico/app/
+  sudo systemctl restart ilumico

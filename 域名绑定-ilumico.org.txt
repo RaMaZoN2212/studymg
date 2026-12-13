@@ -1,0 +1,30 @@
+把 ilumico.org 绑到小主机（固定网址，重启不变）
+================================================
+
+前提：
+- 域名已在 Cloudflare 买好 / 托管（Nameservers 已是 Cloudflare）
+- Mint 上网站服务已在跑：http://127.0.0.1:8080
+- 已装过 cloudflared（没有就先跑 scripts/03_install_cloudflared.sh）
+
+在 Mint 终端执行（整行复制）：
+
+  chmod +x ~/Desktop/ilumico_mint_deploy1/scripts/10_setup_named_tunnel.sh
+  bash ~/Desktop/ilumico_mint_deploy1/scripts/10_setup_named_tunnel.sh ilumico.org
+
+中间会弹出 / 显示 Cloudflare 登录链接：
+  → 用浏览器打开
+  → 登录拥有 ilumico.org 的那个 Cloudflare 账号
+  → 选中域名 ilumico.org 授权
+
+跑完后固定地址就是：
+  https://ilumico.org
+  https://www.ilumico.org
+
+DNS 生效可能要等 1～3 分钟。
+
+以前那个会变的 trycloudflare.com 免费隧道会自动停掉。
+以后开机也会自动连上 ilumico.org。
+
+出问题看日志：
+  journalctl -u ilumico-named-tunnel -n 50 --no-pager
+  sudo systemctl status ilumico-named-tunnel
